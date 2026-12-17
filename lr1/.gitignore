@@ -1,0 +1,33 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# артефакты запусков и журналов (Правила, п. 4.3)
+runs/
+_check_runs/
+mlruns/
+mlartifacts/
+mlflow.db
+mlflow.db-journal
+mlflow.db-wal
+mlflow.db-shm
+optuna.db
+optuna.db-journal
+optuna.db-wal
+optuna.db-shm
+
+# report.pdf — имя старой сборки; актуальный файл называется report_lr0.pdf
+report.pdf
+
+# ЛР1: запуски, журналы сервера, скачанные модели
+runs/
+serve/*.log
+*.log
+data/*.raw
+.ipynb_checkpoints/
+
+# IDE: PyCharm/IntelliJ создаёт .idea при открытии проекта, это не часть сдачи
+.idea/
+*.iml
+.vscode/

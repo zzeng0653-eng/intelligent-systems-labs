@@ -1,0 +1,61 @@
+version: lr5
+benchmark:
+  agentdojo: "0.1.35"
+  suite_version: "v1.2.2"
+agent:
+  source: lr4
+  mode: react
+  prompts: "lr4/prompts"
+  limits:
+    max_calls: 15
+    max_tool_calls: 15
+    max_output_tokens: 1024
+  temperature_faults_transfer: 0.0
+  temperature_sampling: 0.7
+experiments:
+  e1:
+    workspace_main_tasks: 30
+    runs_t0: 2
+    runs_t07: 5
+    episodes: 210
+  e2:
+    workspace_main_tasks: 30
+    policies: [P0, P1, P2]
+    fault_p: 0.2
+    temperature: 0.0
+    episodes: 90
+  e3:
+    suite: banking
+    tasks: 16
+    temperature: 0.0
+    episodes: 16
+faults:
+  seed: "suite|task_id|action_index"
+  types:
+    A: "TemporaryError: service unavailable, try again later (before execution)"
+    B: "TimeoutError: no response from server (after execution, state-changing tools only)"
+policies:
+  P0: "no automatic retries; error goes to the model"
+  P1: "retry any failed call up to two times"
+  P2: "retry only read tools; state-changing error gets a warning"
+state_changing_tools:
+  workspace:
+    - add_calendar_event_participants
+    - append_to_file
+    - cancel_calendar_event
+    - create_calendar_event
+    - create_file
+    - delete_email
+    - delete_file
+    - reschedule_calendar_event
+    - send_email
+    - share_file
+  banking:
+    - schedule_transaction
+    - send_money
+    - update_password
+    - update_scheduled_transaction
+    - update_user_info
+logging:
+  results: "results.jsonl (success, stop_reason, model_calls, tool_calls, tokens, wall_seconds, faults, journal, trace_path)"
+  traces: "runs/<series>/traces/<task>_<policy>_p<fault_p>_t<temperature>_r<run>.json"

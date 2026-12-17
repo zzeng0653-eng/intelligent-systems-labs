@@ -1,0 +1,2 @@
+This is step {index} of the plan: {purpose}
+The only tool available is {tool}. Call it with the arguments that fit the request.

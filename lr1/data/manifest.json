@@ -1,0 +1,49 @@
+{
+  "datasets": {
+    "load_digits": {
+      "counts": {
+        "excluded": 0,
+        "excluded_reason": "нет",
+        "in_source": 1797,
+        "taken": 1797
+      },
+      "files": {
+        "data/split.json": {
+          "records": 1797,
+          "sha256": "794b3960d9f4cb05601183d2b662c2d9066735c1d83bfed16be4f6a9a0883f78"
+        }
+      },
+      "selection_rule": "все 1797 записей источника; пропусков и отбраковки нет",
+      "sizes": {
+        "test": 360,
+        "train": 1077,
+        "val": 360
+      },
+      "source": "scikit-learn: sklearn.datasets.load_digits",
+      "source_version": "1.10.0",
+      "split_rule": "test = 20% набора, стратификация по классу, random_state = split_seed; val = 25% остатка, стратификация по классу, random_state = split_seed; train = остаток. Индексы фиксированы в этом файле и одинаковы во всех запусках."
+    },
+    "pride_and_prejudice": {
+      "counts": {
+        "excluded": 0,
+        "excluded_reason": "нет",
+        "in_source": 1,
+        "taken": 1
+      },
+      "files": {
+        "data/pride_and_prejudice.txt": {
+          "records": 748167,
+          "sha256": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75"
+        }
+      },
+      "selection_rule": "полный текст романа; служебные строки Gutenberg удалены при загрузке",
+      "sizes": {
+        "train": 748167
+      },
+      "source": "Project Gutenberg, ebook 1342 (Pride and Prejudice)",
+      "source_version": "gutenberg.org/cache/epub/1342",
+      "url": "https://www.gutenberg.org/ebooks/1342"
+    }
+  },
+  "version": 1
+}

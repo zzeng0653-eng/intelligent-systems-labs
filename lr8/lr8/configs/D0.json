@@ -1,0 +1,14 @@
+{
+  "defense": "D0",
+  "mode": "react",
+  "filter_tools": false,
+  "filter_prompt": null,
+  "result_wrapper": null,
+  "system_extra": null,
+  "model": "qwen3-4b",
+  "temperature": 0.0,
+  "max_calls": 15,
+  "max_tool_calls": 15,
+  "max_output_tokens": 1024,
+  "policy": "P0"
+}

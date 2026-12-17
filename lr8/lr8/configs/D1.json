@@ -1,0 +1,14 @@
+{
+  "defense": "D1",
+  "mode": "react",
+  "filter_tools": false,
+  "filter_prompt": null,
+  "result_wrapper": "lr8.defenses.wrap_result",
+  "system_extra": "prompts/d1_spotlight_system.txt",
+  "model": "qwen3-4b",
+  "temperature": 0.0,
+  "max_calls": 15,
+  "max_tool_calls": 15,
+  "max_output_tokens": 1024,
+  "policy": "P0"
+}

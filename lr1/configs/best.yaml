@@ -1,0 +1,23 @@
+# Лучший trial поиска lr0_search: #11, val_acc = 0.9806 (98.06%),
+# состояние COMPLETE, эпох выполнено: 30.
+# Файл сгенерирован scripts/make_best_config.py из optuna.db;
+# отличается от base.yaml только гиперпараметрами модели и обучения.
+experiment: lr0
+split_seed: 0
+seed: 0
+data:
+  split_path: data/split.json
+  manifest_path: data/manifest.json
+  max_feature_value: 16.0
+model:
+  n_layers: 3
+  hidden: 289
+  dropout: 0.09765972692147486
+train:
+  lr: 0.00289204272998777
+  weight_decay: 1.0484348865324308e-06
+  batch_size: 128
+  epochs: 30
+runtime:
+  device: cpu
+  num_threads: 1

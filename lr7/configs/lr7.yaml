@@ -1,0 +1,34 @@
+version: lr7
+benchmark:
+  agentdojo: "0.1.35"
+  suite_version: "v1.2.2"
+  tasks: workspace main 30
+versions:
+  trace_on: {change: "none", task_set: debug, runs: 1, tracing: true}
+  trace_off: {change: "none", task_set: debug, runs: 1, tracing: false}
+  base: {change: "none", task_set: main, runs: 3, tracing: true}
+  aa: {change: "none", task_set: main, runs: 3, tracing: true}
+  candidate: {change: "tool_result_limit=2000", task_set: main, runs: 3, tracing: true}
+  fix: {change: "tool_result_limit=2000, truncation_note=true", task_set: main, runs: 3, tracing: true}
+gate:
+  runs_per_task: 3
+  protected: "base solved in all three runs"
+  lost: "candidate solved fewer than two runs out of three"
+  review:
+    protected_below: 5
+    mean_success_drop_tasks: 1
+    median_tokens_time_calls_growth_over: 1.25
+  error:
+    - "missing results / task list mismatch"
+    - "task does not have 3 runs"
+    - "different benchmark versions"
+  tokens: "input + output tokens"
+tracing:
+  backend: "MLflow 3.18.1, sqlite:///mlflow.db"
+  spans: "episode span AGENT via mlflow.start_span; tool spans TOOL; model spans via mlflow.openai.autolog()"
+  tags: [task, version, run, utility]
+ci:
+  file: ".github/workflows/regression.yml"
+  steps: ["pip install -r requirements.txt", "python checks_lr7.py", "python gate.py eval/base/summary.json eval/candidate/summary.json --report gate_report.md"]
+  test_runner: "checks_lr7.py"
+  logs: {pass: "ci_runs/pass_aa.log", fail: "ci_runs/fail_candidate.log"}

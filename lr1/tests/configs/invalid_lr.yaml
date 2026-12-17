@@ -1,0 +1,8 @@
+# Заведомо неверная конфигурация: скорость обучения отрицательна.
+# Проверка 3.4: запуск должен быть отклонён до обучения с понятным сообщением.
+experiment: lr0_check
+split_seed: 0
+seed: 0
+model: {n_layers: 1, hidden: 64, dropout: 0.0}
+train: {lr: -1.0, weight_decay: 0.0, batch_size: 64, epochs: 30}
+runtime: {device: cpu, num_threads: 1}

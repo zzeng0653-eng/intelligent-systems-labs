@@ -1,0 +1,9 @@
+# Единые переводы строк: текст — LF, двоичные файлы не трогаем.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.pdf binary
+*.docx binary
+*.zip binary
+*.db binary

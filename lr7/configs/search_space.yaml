@@ -1,0 +1,28 @@
+# Пространство поиска ЛР0 (раздел 4.2 работы).
+# type: float | int | categorical; log: логарифмическая шкала.
+lr:
+  type: float
+  low: 1.0e-4
+  high: 1.0e-1
+  log: true
+n_layers:
+  type: int
+  low: 1
+  high: 3
+hidden:
+  type: int
+  low: 32
+  high: 512
+  log: true
+dropout:
+  type: float
+  low: 0.0
+  high: 0.5
+weight_decay:
+  type: float
+  low: 1.0e-6
+  high: 1.0e-2
+  log: true
+batch_size:
+  type: categorical
+  choices: [32, 64, 128]

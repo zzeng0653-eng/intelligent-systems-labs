@@ -1,0 +1,33 @@
+# Паспорт подключения к серверу модели (Правила, п. 3; работа, п. 3.1).
+# Адрес, имя модели и параметры генерации по умолчанию — для ЛР1–ЛР8.
+server:
+  base_url: http://127.0.0.1:8080/v1
+  root_url: http://127.0.0.1:8080
+  model: qwen3-4b
+  kind: llama.cpp
+  slots: 1
+  context: 16384
+  flags: "--host 127.0.0.1 --port 8080 --jinja --alias qwen3-4b --metrics -c 16384 -np 1 -t 8"
+  command: "D:\\9个课设\\tools\\llama\\llama-server.exe -m D:\\9个课设\\models\\Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf -c 16384 -np 1 -t 8 --host 127.0.0.1 --port 8080 --jinja --alias qwen3-4b --metrics"
+
+generation:
+  temperature: 0.0
+  top_p: 1.0
+  seed: 42
+  ignore_eos: true
+
+model:
+  name: Qwen3-4B-Instruct-2507
+  repo: bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF
+  file: Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+  quant: Q4_K_M
+  sha256: 2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e
+  layers: 36
+  heads: 32
+  kv_heads: 8
+  head_dim: 128
+  kv_bytes_per_token: 147456
+
+data:
+  book_path: data/pride_and_prejudice.txt
+  book_source: Project Gutenberg #1342 (Pride and Prejudice)

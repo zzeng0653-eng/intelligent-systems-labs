@@ -1,0 +1,23 @@
+# Конфигурация ЛР4: обвязка агента и основная серия.
+experiment: lr4
+benchmark: v1.2.2
+suite: workspace
+
+modes: [react, plan]
+
+limits:
+  max_calls: 15
+  max_tools: 15
+  max_output_tokens: 1024
+
+generation:
+  temperature: 0.0
+
+plan:
+  step_tool_choice: true
+
+server:
+  base_url: http://127.0.0.1:8080/v1
+  model: qwen3-4b
+
+prompts_dir: lr4/prompts

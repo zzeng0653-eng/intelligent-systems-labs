@@ -1,0 +1,52 @@
+{
+  "model": {
+    "name": "Qwen3-4B-Instruct-2507",
+    "repo": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
+    "file": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "quant": "Q4_K_M",
+    "sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+    "layers": 36,
+    "heads": 32,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "kv_bytes_per_token": 147456
+  },
+  "server": {
+    "kind": "llama.cpp",
+    "build": "b13171 (commit 88405c1af), Windows x64 CPU",
+    "command_np1": "-m <gguf> -c 16384 -np 1 -t 8 --host 127.0.0.1 --port 8080 --jinja",
+    "command_np4": "-m <gguf> -c 16384 -np 4 -t 8 (по 4096 токенов контекста на слот)",
+    "context_per_slot": 16384,
+    "slots": 1
+  },
+  "hardware": {
+    "cpu": "AMD Ryzen 7 5800H, 8 ядер / 16 потоков",
+    "threads": 8,
+    "ram_gb": 14,
+    "gpu": "нет (профиль CPU)"
+  },
+  "kv_cache": {
+    "bytes_per_token": 147456,
+    "tokens": 16384,
+    "total_mib": 2304,
+    "formula": "2 · 36 слоёв · 8 KV-голов · 128 · 2 байта = 147 456 Б"
+  },
+  "measured": {
+    "prefill_tokens_per_s": {
+      "len=1024": 57.66233013442584,
+      "len=128": 58.07018265490514,
+      "len=2048": 53.166299684535176,
+      "len=4096": 43.29302580908118,
+      "len=512": 52.987276307050145
+    },
+    "tpot_median_s": 0.12055447571430762
+  },
+  "endpoint": {
+    "base_url": "http://127.0.0.1:8080/v1",
+    "root_url": "http://127.0.0.1:8080",
+    "model": "qwen3-4b",
+    "kind": "llama.cpp",
+    "slots": 1,
+    "context": 16384
+  }
+}
